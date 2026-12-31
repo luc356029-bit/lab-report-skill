@@ -1,44 +1,39 @@
-# 理化实验报告 · V8.3
+# 理化实验报告 Skill
 
-实验前，目的、原理、仪器与试剂、步骤已经抄在了实验本上。实验后补齐数据，只需接着写数据处理和讨论。如果每次都从头生成，核对前半篇改了哪些地方，反而成了一项额外的工作。
+**把讲义和数据交给 Agent，少花时间来回改稿**。
 
-这个项目从手写实验报告中遇到的具体问题出发，逐步把**讲义整理、数据处理、图表排版和结果复核**组织成一套可以反复使用的 Agent Skill。已有预习稿时保留原页，实际操作与预习不同的地方，在用到这组数据时交代。
+我用大模型写实验报告时，经常要为同样的问题改好几轮。比如，图已经画好了，正文却没提这张图说明了什么。某次读数明显偏高，讨论里只写了“可能存在操作误差”。这次改好了，下次换个实验，还得从头提醒。
 
-适用于分析化学、仪器分析、物理化学和大学物理等课程。具体题目、实验方法和提交格式以本次课程要求为准。
+于是我把这些反复提的要求写成了一个 Skill。希望每次只用一句话，就能拿到一份值得老师给高分的报告。比如，老师可以从原始读数一步步复算出结果，也能从讨论里看出哪组数据支持了对异常现象的解释。
 
-## 内容导航
+## 安装与使用
 
-| 部分 | 主要内容 |
-|---|---|
-| [01 · 实验报告的自动化](docs/01-automation.md) | 哪些判断交给 Agent，哪些工作写成程序，哪些问题必须回到原始记录 |
-| [02 · 从一次改稿到方法改进](docs/02-evaluation.md) | 图表引用、异常分析与续写中的问题，如何设计对照检验修改是否有效 |
-| [03 · 可复现实验](examples/README.md) | 用五份模拟标准液完成定量，比较相邻两点内插与全部标准点拟合的结果 |
-| [V8.3 完整目录](physical-chemistry-lab-report-v8/) | [入口](physical-chemistry-lab-report-v8/SKILL.md)、[分项要求](physical-chemistry-lab-report-v8/references/)与 [Python 工具](physical-chemistry-lab-report-v8/scripts/) |
+把下面这句话发给支持安装 Skill 和运行 Python 的 Agent。
 
-## 三种用法
+```text
+请按 https://raw.githubusercontent.com/luc356029-bit/lab-report-skill/main/docs/install.md 安装实验报告 Skill。
+```
 
-| 已有材料 | 交给 Agent 的任务 | 得到的文件 |
-|---|---|---|
-| 本次讲义 | 写预习报告，写到实验步骤 | 预习报告 PDF |
-| 预习稿和新增的实测记录 | 沿用预习稿，接着写完本次实验 | 完整报告和裁贴图表两份 PDF |
-| 讲义和实测记录 | 从头完成实验报告 | 完整报告和裁贴图表两份 PDF |
+安装后，附上讲义和实验数据，用下方示例里的提示词即可。只写预习报告时，给讲义就够了。已有预习稿也可以一起上传，Agent 会保留前文，从数据处理接着写。
 
-有原始谱图时先保留原图。需要比较局部峰形，再补放大图。缺少标准液浓度时，先处理能从谱图读出的量，交付时单列未完成的定量任务及原因。
+## 同一份实验，两份报告
 
-## 使用
+**实验三　分光光度法测定饮料中色素的含量**　·　[实验讲义](examples/comparison/handout.md)　·　[实验数据（模拟）](examples/comparison/readings.csv)
 
-下载仓库，将 [physical-chemistry-lab-report-v8](physical-chemistry-lab-report-v8/) 整个目录放入所用 Agent 的技能目录。也可以在仓库根目录直接让具备文件读取和 Python 执行能力的 Agent 按下列要求完成任务。
+两份报告均由 GPT-6 在独立的 Codex 会话中生成，使用相同的讲义、数据和提示词。
 
-> 读取 physical-chemistry-lab-report-v8/SKILL.md，按附件中的讲义和本组实测记录完成实验报告。
+> 根据讲义和实验数据，写一份完整的实验报告，输出 PDF。
 
-目录名沿用 V8 系列的调用名，具体版本见入口文件。排版依赖 Python 和中文字体，[环境配置及复算步骤](examples/README.md)列出了实测版本。物理化学的[课程约定](physical-chemistry-lab-report-v8/references/course.md)保留了原课程的编号和作图要求，换课时应提供本课要求。
+| 直接生成 · 第 2 页 | 使用实验报告 Skill V8.3 · 第 2 页 |
+| :---: | :---: |
+| [![直接生成的报告第 2 页，含标准曲线、浓度计算和讨论](examples/comparison/direct.png)](examples/comparison/direct.pdf) | [![启用 Skill 的报告第 2 页，含标准曲线、浓度计算和讨论](examples/comparison/skill.png)](examples/comparison/skill.pdf) |
+| [完整报告 PDF](examples/comparison/direct.pdf) | [完整报告 PDF](examples/comparison/skill.pdf) · [裁贴图表 PDF](examples/comparison/figures.pdf) |
 
-## 一次计算怎样用到整份报告
+<details>
+<summary>安装说明与项目文档</summary>
 
-模拟样液稀释 5 倍后，吸光度为 0.406。取相邻两点内插，稀释液浓度为 5.0385 mg/L。取全部五点拟合，得到 5.0369 mg/L。两种算法换算到原液后，按三位有效数字报告的结果均为 **25.2 mg/L**。
+- [安装和环境检查](docs/install.md) · [Skill 源文件](physical-chemistry-lab-report-v8/SKILL.md)
+- [计算、绘图和排版](docs/01-automation.md) · [如何检验改稿效果](docs/02-evaluation.md)
+- [离线运行示例与测试](examples/README.md)
 
-下图取自[模拟实验](examples/README.md)的续写稿第 2 页。表、图和算式使用同一份输入，裁贴版直接复用报告中的图表。
-
-<img src="docs/calibration.png" width="680" alt="模拟实验续写页，含五份标准液的原始读数、拟合直线、反算和两种算法的比较">
-
-本仓库只附模拟数据。示例正文预先写好，运行时可独立复核计算和成品。真实报告的取数、解释和署名由实验者结合原始记录核实，使用范围遵循课程规定。
+</details>
