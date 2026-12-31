@@ -11,3 +11,9 @@ work/
 *.xls
 *.csv
 !examples/standards.csv
+
+# Only these simulated records and published reports belong in the comparison.
+!examples/comparison/readings.csv
+!examples/comparison/direct.pdf
+!examples/comparison/skill.pdf
+!examples/comparison/figures.pdf
