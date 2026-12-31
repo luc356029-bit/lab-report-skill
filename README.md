@@ -45,4 +45,7 @@
 本人设计该实验报告skill的初衷在于：依靠agent的帮助，花较短时间、尽可能少的人工投入成本，完成高质量、老师高评价的实验报告。
 
 
+着重针对生成实验报告的输出形式和语言风格进行了处理。
+
+
 [设计与代码](docs/design.md) · [实验示例](examples/) · [如何评估返工量](docs/evaluation.md) · [Skill 源文件](physical-chemistry-lab-report-v8/SKILL.md)
