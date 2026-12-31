@@ -22,21 +22,19 @@
 
 ## 安装与使用
 
-把下面这句话发给支持安装 Skill 和运行 Python 的 Agent。
+把这句话发给支持安装 Skill 和运行 Python 的 Agent 即可
 
 ```text
-请按 https://raw.githubusercontent.com/luc356029-bit/lab-report-skill/main/docs/install.md 安装理化实验报告 Skill，并运行自检。
+请按 https://raw.githubusercontent.com/luc356029-bit/lab-report-skill/main/docs/install.md 安装实验报告 Skill。
 ```
 
-上传附件后，按实验进度选一句即可。
+附上材料后，报告生成主要有三种形式：
 
-| 附件 | 提示词 |
-|---|---|
-| 讲义 | 按讲义写预习报告，写到实验步骤。 |
-| 预习稿、实测记录 | 保留预习稿原文，从数据处理开始续写。 |
-| 讲义、实测记录 | 按附件写完整实验报告，输出 PDF。 |
+1. 直接根据讲义生成预习报告
+2. 在预习报告不变的基础上，提供实验数据，生成实验报告
+3. 提供讲义和实验数据，直接生成实验报告
 
-课程有指定格式、评分细则或额外思考题时，一并附上。内置排版工具在 Linux 和 Python 3.12 下验证，字体与依赖见[安装说明](docs/install.md)。
+正式稿默认附一份可剪下贴进实验本的图表 PDF。内置排版工具在 Linux 和 Python 3.12 下验证，中文字体要求见[安装说明](docs/install.md)。
 
 ## 为什么做这个 Skill
 
