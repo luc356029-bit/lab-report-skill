@@ -9,7 +9,7 @@ sys.path.insert(0, str(HERE.parents[1] / "physical-chemistry-lab-report-v8" / "s
 from lab import build, fit, interp, num, sig, table
 from labplot import plot
 
-TITLE = "分光光度法测定样液浓度（模拟实验）"
+TITLE = "计算与排版测试（合成数据）"
 FRONT = [
     dict(h="一、实验目的"),
     "用标准曲线测定样液中待测物的质量浓度。",

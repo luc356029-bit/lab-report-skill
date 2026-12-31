@@ -1,6 +1,6 @@
 # 安装与验证
 
-理化实验报告 V8.3 需要能读取附件、运行 Python 和访问本地字体的 Agent。以下步骤既可交给 Agent 执行，也可手动完成。
+实验报告 Skill V8.3 需要能读取附件、运行 Python 和访问本地字体的 Agent。以下步骤既可交给 Agent 执行，也可手动完成。
 
 ## 1. 安装 Skill
 
@@ -42,12 +42,12 @@ python -B scripts/check_install.py
 
 确认 Agent 能发现 `physical-chemistry-lab-report-v8`。需要重启会话或只能临时调用时，向使用者说明安装位置、生效范围和自检结果。
 
-可以用公开的[模拟讲义](../examples/comparison/handout.md)和[测量记录](../examples/comparison/readings.csv)试写一次。把两个文件放进新会话，输入
+可以使用[晶体结构分析的公开讲义和原始数据](../examples/xrd/)试写一次。将两个文件下载后放进新会话，输入
 
 ```text
-使用理化实验报告 Skill，根据附件写一份完整的实验报告，输出 PDF。
+使用实验报告 Skill，根据附件写一份完整的实验报告，输出 PDF。
 ```
 
-打开报告，确认曲线和计算式可读，再核对裁贴版是否包含相同的表格与图。只想测试 Python 程序时可运行[离线示例](../examples/offline/)。
+打开报告，确认曲线和计算式可读，再核对裁贴版是否包含相同的表格与图。只想验证 Python 排版时，运行上述自检命令。
 
 [返回首页](../)

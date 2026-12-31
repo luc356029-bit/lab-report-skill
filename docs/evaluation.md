@@ -1,6 +1,6 @@
 # 怎样衡量返工量
 
-[电位滴定](../examples/titration/)和[分光光度法](../examples/cobalt/)各保留了两份独立生成的原稿。要判断一学期能省多少时间，还需要记录学生实际参与了哪些工作。
+[晶体结构分析](../examples/xrd/)保留了两份独立生成的原稿。要判断一学期能省多少时间，还需要记录学生实际参与了哪些工作。
 
 ## 比较方法
 
@@ -24,12 +24,12 @@
 
 ## 可重复的程序检查
 
-按[离线示例](../examples/offline/)装好依赖，在仓库根目录运行
+按[安装说明](install.md)装好依赖，在仓库根目录运行
 
 ```bash
 python -B -m unittest discover -s tests -v
 ```
 
-[安装测试](../tests/test_install.py)把 Skill 单独复制到临时目录。[排版测试](../tests/test_report.py)分别改动预习页图像和裁贴版表格，确认程序能检出改动。[分光光度法检查](../tests/test_cobalt.py)核对归档文件、两组吸光度的用途、拟合方法和稀释倍数。[滴定检查](../tests/test_titration.py)核对原表中的异常记录、三个突跃区间和标定体积对后两组结果的影响。
+[安装测试](../tests/test_install.py)验证 Skill 能否单独安装。[排版测试](../tests/test_report.py)使用合成数据核对计算、预习续写和两份 PDF 的图表一致性。[示例完整性检查](../tests/test_xrd_example.py)核对本次报告文件与提示词。
 
 [版本对比的详细步骤](../physical-chemistry-lab-report-v8/references/benchmark.md) · [返回项目首页](../)

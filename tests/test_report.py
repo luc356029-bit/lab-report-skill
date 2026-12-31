@@ -13,12 +13,12 @@ import fitz
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "physical-chemistry-lab-report-v8"
-sys.path[:0] = [str(SKILL / "scripts"), str(ROOT / "examples" / "offline")]
+sys.path[:0] = [str(SKILL / "scripts"), str(ROOT / "tests" / "fixtures")]
 import check_continuation
 import lab
 import proof
 import route
-from run import run
+from render_fixture import run
 
 
 class Inputs(unittest.TestCase):

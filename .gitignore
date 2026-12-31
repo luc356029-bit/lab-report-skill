@@ -10,21 +10,8 @@ work/
 *.xlsx
 *.xls
 *.csv
-!examples/offline/standards.csv
 
-# Only these simulated records and published reports belong in the comparison.
-!examples/comparison/readings.csv
-!examples/comparison/direct.pdf
-!examples/comparison/skill.pdf
-!examples/comparison/figures.pdf
-
-# Reviewed public sample outputs
-!examples/cobalt/direct.pdf
-!examples/cobalt/skill.pdf
-!examples/cobalt/figures.pdf
-
-# Purdue University, Quantitative Titration
-!examples/titration/readings.csv
-!examples/titration/direct.pdf
-!examples/titration/skill.pdf
-!examples/titration/figures.pdf
+# Verified public report outputs and synthetic test fixture
+!examples/xrd/direct.pdf
+!examples/xrd/skill.pdf
+!tests/fixtures/standards.csv

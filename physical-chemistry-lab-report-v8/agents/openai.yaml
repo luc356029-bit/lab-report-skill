@@ -1,5 +1,5 @@
 interface:
-  display_name: 理化实验报告 V8.3
+  display_name: 实验报告 V8.3
   short_description: 从讲义和记录写化学与大学物理预习或正式报告，支持接续、计算、绘图和裁贴
   default_prompt: 用 $physical-chemistry-lab-report-v8 按讲义和记录写实验报告，已有预习稿就保留前文接续，只有讲义时先写预习报告。
   icon_small: assets/icon.svg
