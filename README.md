@@ -20,19 +20,36 @@
 - 条件：相同材料、独立上下文，仅一组启用 Skill V8.3。
 - 提示词：根据讲义和实验数据，写一份实验一《晶体结构分析》的完整实验报告，输出 PDF。
 
-| [直接生成](examples/xrd/direct.pdf) | [使用 Skill](examples/xrd/skill.pdf) |
-| :---: | :---: |
-| [![直接生成的结果与讨论节选](examples/xrd/direct-discussion.png)](examples/xrd/direct.pdf) | [![Skill 生成的结果与讨论节选](examples/xrd/skill-discussion.png)](examples/xrd/skill.pdf) |
+### 直接生成（[完整报告 PDF](examples/xrd/direct.pdf)）
 
-Skill 版更贴合学生实验报告的格式和语言风格；直接生成版的定量误差分析更深入。
+[![直接生成：误差来源与结果检验、结论](examples/xrd/direct-discussion.png)](https://raw.githubusercontent.com/luc356029-bit/lab-report-skill/main/examples/xrd/direct-discussion.png)
+
+### 使用 Skill（[完整报告 PDF](examples/xrd/skill.pdf)）
+
+[![使用 Skill：结果与讨论](examples/xrd/skill-discussion.png)](https://raw.githubusercontent.com/luc356029-bit/lab-report-skill/main/examples/xrd/skill-discussion.png)
+
+*点击图片可查看原尺寸。*
+
+Skill 版更接近学生写给老师的实验报告：结合弱峰强度、峰位和角度残差解释结果；直接生成版的定量误差分析更深入。
 
 ## 实现方法
 
-- **写作规则**：针对实验报告各部分制定写作要求，尤其是数据处理、结果与讨论的逻辑和语言风格。
-- **Python 工具**：负责数据计算、绘图、报告排版和裁贴图表生成。
-- **核验与迭代**：通过原始记录复算、独立审读和回归测试，发现问题后修改通用规则或工具。
+### 语言风格
 
-[设计与代码](docs/design.md) · [Skill 源文件](physical-chemistry-lab-report-v8/SKILL.md)
+- **写作思路分流**：由 Python 随机选取讨论的侧重点。异常数据侧重原因、影响或指标取舍；正常数据侧重测定结果、变化规律或理论检验。每类只将抽中的一种思路交给作者，不规定句式、段落顺序和结尾，避免套用固定框架。
+- **实测数据驱动**：先比较本次有意义的读数，再引入能解释现象的原理。不按样品逐个填模板，也不机械罗列通用误差来源。例如，将“同一液体的沸点应当接近”具体化为“同一气压下，前三次测得的沸点只相差 0.2 ℃，换液后低了 3.1 ℃”。
+- **句间承接**：上句提出实测现象，下句紧接着分析；减少插入式理论、抽象判断、强行过渡和段末重复总结。
+- **控制表达分寸与篇幅**：实测事实直接写，只有原因不确定时才作限定。去除过度辩解、假想反驳和表格复读；每种计算示算一组，保留必要的实测依据。
+
+### 输出形式
+
+采用适合手抄和打印的实验报告版式。Python 工具处理计算、绘图、排版与文件核验，正式稿另附可裁贴的图表 PDF。图、表、算式使用同一批数据。
+
+### 审查与迭代
+
+由独立审读者以老师的视角检查语言和实验事实。优化过程中采用匿名对照和独立评审（包括 Gemini）；发现共性问题后修改 Skill，由新的作者使用相同原始材料重新生成，而非仅修改旧报告。
+
+[详细设计](docs/design.md) · [讨论写作规则](physical-chemistry-lab-report-v8/references/discussion.md) · [Skill 源文件](physical-chemistry-lab-report-v8/SKILL.md)
 
 ## 安装与使用
 
