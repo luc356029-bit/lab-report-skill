@@ -1,59 +1,47 @@
-# 理化实验报告 Skill · V8.3
+# 理化实验报告 Skill
 
-用讲义和实验记录生成中文实验报告，支持写预习稿、课后续写和单独打印图表。
+从实验讲义和原始记录生成中文实验报告。已有预习稿时保留原文，从数据处理接着写。图表另排一份 PDF，方便打印后贴进实验本。
 
-我用大模型写实验报告时，最花时间的往往是改稿。图画出来了，正文却没说为什么要放大这段峰形。明明有一次读数偏高，讨论只写了句“可能存在操作误差”。换个实验，同样的问题还要再改一遍。
+[安装与使用](#安装与使用)　·　[两份报告对比](examples/cobalt/)　·　[工作原理](docs/design.md)　·　[离线示例](examples/offline/)
 
-我把反复提过的修改意见写进了这个 Skill，希望**少花时间来回改稿，也能写出老师愿意给高分的报告**。比如，老师可以从原始读数一步步复算出结果，也能从讨论里看出哪组数据支持了对异常的解释。
+## 同一组实验数据，两份报告
 
-[安装](#安装与使用) · [报告对比](examples/comparison/) · [工作原理](docs/design.md) · [评估方法](docs/evaluation.md)
+用普渡大学公开的 [Co²⁺ 分光光度测定讲义](https://www.chem.purdue.edu/teacher/table_of_contents/Spectronic%20Educator/VISCO.pdf)及其配套数据，比较 **GPT-6.3 Astra · High** 直接生成和启用 V8.3 的结果。两个子代理各开独立会话，拿到相同的[讲义摘要](examples/cobalt/handout.md)、[数据表](examples/cobalt/records.md)和[提示词](examples/cobalt/prompt.txt)。
+
+[直接生成 PDF](examples/cobalt/direct.pdf)　·　[使用 Skill PDF](examples/cobalt/skill.pdf)　·　[裁贴图表 PDF](examples/cobalt/figures.pdf)
+
+两份报告都算出原液浓度约为 **0.481 mol/L**。区别出现在一次反常的稀释上。总体积从 5 mL 增至 6 mL，吸光度却只从 1.1340 降到 1.120。哪一次读数更值得复查？
+
+![两份报告第 3 页的原文，分别用相邻两次和全部五次读数分析稀释异常](examples/cobalt/preview.webp)
+
+**数据处理**　直接生成版在表 3 列出各次稀释倍数。Skill 版多算了吸光度与总体积的乘积 AV，同一份原液逐次加水，在线性范围内这个量应近似不变。
+
+**结果与讨论**　直接生成版算出第二次的预期读数，指出两次测量不一致。Skill 版用后四次测量作参照，发现第一次的 AV 明显偏低。对另一条未标明样品的仪器读数，直接生成版更谨慎，先交代了比较成立的条件。
+
+[第五、六节逐项对比与独立复算 →](examples/cobalt/)
 
 ## 安装与使用
 
-把这句话发给支持安装 Skill 和运行 Python 的 Agent。
+把下面这句话发给支持安装 Skill 和运行 Python 的 Agent。
 
 ```text
-请按 https://raw.githubusercontent.com/luc356029-bit/lab-report-skill/main/docs/install.md 安装实验报告 Skill。
+请按 https://raw.githubusercontent.com/luc356029-bit/lab-report-skill/main/docs/install.md 安装理化实验报告 Skill，并运行自检。
 ```
 
-附上材料后，按需要选一句。课程有指定格式或评分细则，可以一并附上。
+上传附件后，按实验进度选一句即可。
 
-| 手头的材料 | 发给 Agent 的话 |
+| 附件 | 提示词 |
 |---|---|
-| 实验讲义 | 按讲义写一份预习报告，写到实验步骤。 |
-| 已有的预习稿和实验记录 | 保留预习稿原文，从数据处理开始续写。 |
-| 实验讲义和实验记录 | 根据讲义和实验数据，写一份完整的实验报告，输出 PDF。 |
+| 讲义 | 按讲义写预习报告，写到实验步骤。 |
+| 预习稿、实测记录 | 保留预习稿原文，从数据处理开始续写。 |
+| 讲义、实测记录 | 按附件写完整实验报告，输出 PDF。 |
 
-正式稿默认附一份可剪下贴进实验本的图表 PDF。内置排版工具在 Linux 和 Python 3.12 下验证，中文字体要求见[安装说明](docs/install.md)。
+课程有指定格式、评分细则或额外思考题时，一并附上。内置排版工具在 Linux 和 Python 3.12 下验证，字体与依赖见[安装说明](docs/install.md)。
 
-## 同一份实验，两份报告
+## 为什么做这个 Skill
 
-实验三　分光光度法测定饮料中色素的含量
+每次让大模型重写报告，都得从头核对改动。先前已经手抄的实验步骤有没有变？换了一个读数，表格、曲线和代入式有没有一起更新？讨论里说有误差，依据是哪次测量？
 
-| 对比条件 | 两组设置 |
-|---|---|
-| 模型与环境 | GPT-6，两个独立的 Codex 会话。原记录未注明更细的模型版本 |
-| 输入文件 | 同一份[实验讲义](examples/comparison/handout.md)和[模拟测量记录](examples/comparison/readings.csv) |
-| 用户提示词（原文） | `根据讲义和实验数据，写一份完整的实验报告，输出 PDF。` |
-| 分组 | 左侧直接生成，右侧启用理化实验报告 Skill V8.3 |
+这些问题每次实验都会遇到。Skill 把能重复检查的部分交给程序，复用预习页，让图表和算式共用一组数据，再比对两份 PDF 的印刷内容。写讨论时，Agent 根据这次实验的测量条件选择对照，说明哪些读数会影响结论。
 
-| [直接生成 · 完整 PDF](examples/comparison/direct.pdf) | [启用 Skill · 完整 PDF](examples/comparison/skill.pdf) |
-|:---:|:---:|
-| [![直接生成版第 2 页](examples/comparison/direct.png)](examples/comparison/direct.pdf) | [![Skill 版第 2 页](examples/comparison/skill.png)](examples/comparison/skill.pdf) |
-
-**装样三次，为什么有四条读数？** 第二次读完才发现比色皿上有水滴。擦干后没换液，吸光度从 0.448 降到 0.407。两份报告都保留了初读记录，用复读值计算，得到 **25.2 mg/L**。
-
-直接生成版还讨论了三次装样的重复性，以及为什么这三次读数无法反映配液误差。Skill 版把重点放在水滴对结果的影响上，算出用初读值会高出约 0.85 mg/L，另附[一页裁贴图表](examples/comparison/figures.pdf)。如果要交手写报告，这一页可以直接打印。
-
-[查看逐项对比与复算过程](examples/comparison/) · [怎样衡量实际省了多少时间](docs/evaluation.md)
-
-## 工作原理
-
-这次实验里，**“擦干后原皿复读，未换液”决定了哪三个数可以求平均**。判断这句话的含义要看实验记录。选好读数之后，拟合、反算和排版都可以交给程序。
-
-1. **确定这次要写什么。** [SKILL.md](physical-chemistry-lab-report-v8/SKILL.md) 区分预习、续写和完整报告。已有预习稿时，保留已经写过的部分。
-2. **根据实验选择规则。** Agent 按[分项说明](physical-chemistry-lab-report-v8/references/)核对样品、单位和测量条件，判断哪些读数可比、哪些现象值得讨论。
-3. **计算一次，表、图和正文共用结果。** [Python 工具](physical-chemistry-lab-report-v8/scripts/)负责计算、绘图和排版，再比对报告和裁贴版中的图表。
-4. **回到原件复核。** 从原始记录重新取数，检查讨论有没有解释本次实验。若漏看了“未换液”，即使两份 PDF 完全一致，也可能一起算错。
-
-[设计与代码导读](docs/design.md) · [离线运行示例](examples/offline/) · [回归测试](tests/)
+[设计与代码](docs/design.md) · [实验示例](examples/) · [如何评估返工量](docs/evaluation.md) · [Skill 源文件](physical-chemistry-lab-report-v8/SKILL.md)

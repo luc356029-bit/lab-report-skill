@@ -17,3 +17,8 @@ work/
 !examples/comparison/direct.pdf
 !examples/comparison/skill.pdf
 !examples/comparison/figures.pdf
+
+# Reviewed public sample outputs
+!examples/cobalt/direct.pdf
+!examples/cobalt/skill.pdf
+!examples/cobalt/figures.pdf

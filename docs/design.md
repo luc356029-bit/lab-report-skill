@@ -1,71 +1,65 @@
-# 一份报告是怎样生成的
+# 从原始记录到实验报告
 
-有一次改色谱报告，正文刚算完一个样品的响应比，后面就放了峰顶放大图。图下却接着讲外标法。读者知道怎么算响应比，依旧不知道为什么要看这个峰顶。
+[理化实验报告](../)的入口是 [SKILL.md](../physical-chemistry-lab-report-v8/SKILL.md)。Agent 读讲义和记录，决定哪些数据能一起计算、怎样解释结果。Python 负责取数、运算、排版和文件比对。两者之间传递的是带有样品编号和测量条件的数据。
 
-给正文补一句“见图 8”很容易。更有用的修改，是把放大图移到比较两条曲线峰形的地方，说明全谱中看不清的差异如何影响判断。再遇到类似问题，就可以把检查分成两步。程序查图号，审读者结合原图判断这幅图有没有帮读者理解结果。
-
-这个分工贯穿整套 Skill。**需要理解实验情境的地方由模型判断，能明确写出计算关系和检查条件的地方交给程序**。两者都要能回到讲义和原始记录说明依据。
-
-## 从材料到成品
+## 哪些工作可以复用
 
 ```mermaid
 flowchart TD
-    A["讲义、课程要求、实验记录"] --> B{"这次要写哪一部分？"}
-    B -->|预习| C["写到操作步骤"]
-    C --> D["检查预习 PDF"]
-    B -->|已有预习稿| E["保留原稿，核对新增记录"]
-    B -->|从头写| F["整理实验方法和测量条件"]
-    E --> G["匹配样品和读数，选计算方法"]
-    F --> G
-    G --> H["计算、绘图，结合结果写讨论"]
-    H --> I["排出报告和裁贴图表"]
-    I --> J["程序比对两份成品"]
-    I --> K["对照原件复算和审读"]
-    J --> L{"发现实质问题？"}
-    K --> L
-    L -->|有| M["定位并修正受影响的部分，再复核"]
-    M --> I
-    L -->|无| N["交付成品，必要时说明缺失的记录"]
+    A["实验讲义与课程要求"] --> B{"写到哪一步？"}
+    B -->|预习| C["整理目的、原理、仪器与步骤"]
+    C --> D["预习 PDF"]
+    B -->|完整报告| E["确定实验方法与计算任务"]
+    D -->|课后续写，保留原页| E
+    F["仪器文件与实验记录"] --> G["按样品、通道和条件匹配读数"]
+    E --> G
+    G --> H["计算与作图"]
+    H --> I["结合实测结果撰写讨论"]
+    H --> J["图表与题注"]
+    I --> K["报告 PDF"]
+    J --> K
+    J --> L["裁贴图表 PDF"]
+    K --> M["比对两版图表"]
+    L --> M
+    K --> N["回到原件复算并审读"]
+    F --> N
 ```
 
-这是 Agent 按 [SKILL.md](../physical-chemistry-lab-report-v8/SKILL.md) 执行的工作流程。实际计算方法取决于每次实验。仓库里的 Python 工具可以分开调用，例如只用它们保留预习原页或检查已有报告。
+提交预习稿时流程到第四节为止。课后续写时，已誊写的部分保持原样。若实际多测了一个波长，报告在首次使用这组数据时交代测量条件。
 
-## 哪些规则会在这次用到
+## 同一个波长，为什么有两个吸光度？
 
-预习时按讲义整理操作方法，写到步骤就结束。续写时先匹配课程、题名和批次。若实际测量多用了一个波长，就在第一次用到这个通道的数据时说明，已经抄好的内容可以保留。
+[普渡大学的示例记录](../examples/cobalt/records.md)里，0.150 mol/L 氯化钴溶液在 500 nm 处出现了两次。扫描表记为 0.740，标准系列的第 1 管记为 0.724。前者用于选波长，后者与其余四支标准液一起作图。只按浓度和波长合并记录，很容易把两个数当成一个。
 
-正式稿按实验选择额外说明。例如分光光度法报告要拟合曲线、引用多张图表，可以在仓库根目录运行
+处理这类数据时，Agent 先根据讲义辨认每张表的用途，保留操作阶段和样品编号。判断定量方法时也要读原题。本例要求直线通过原点，通用计算库 [lab.py](../physical-chemistry-lab-report-v8/scripts/lab.py) 的 `fit` 默认估计截距，直接套用就会换掉模型。可在[独立复算脚本](../examples/cobalt/verify.py)里查看过原点的算法。
+
+## 模型怎样组织讨论
+
+讲义要求先试稀释，再取新样一次配制。记录只给出一张体积表。即使算对了稀释倍数，也还要分辨哪一步有独立的测量记录，哪一步只是讲义规定的操作。
+
+[讨论规则](../physical-chemistry-lab-report-v8/references/discussion.md)区分预期变化和异常。正常数据可以解释测得的值、变化规律或理论关系。遇到异常，可以比较原因、估计影响，或根据实测对照决定哪项读数更有参考价值。
+
+[route.py](../physical-chemistry-lab-report-v8/scripts/route.py) 在每类里随机选一个写作角度，减少不同实验沿用同一段落结构的情况。这个选择不参与取数或筛选数据。如果材料不足以回答选中的问题，仍按证据能支持的范围写。
+
+## 一处修改如何影响两份 PDF
+
+通用排版工具把图、表和题注分别组织成可复用的内容块。正文按阅读顺序穿插图表，裁贴稿把相同的图表集中排版。改了曲线单位后，重新生成两份文件即可。
+
+[compose.py](../physical-chemistry-lab-report-v8/scripts/compose.py) 将页码与位置写入 `layout.json`。[proof.py](../physical-chemistry-lab-report-v8/scripts/proof.py) 渲染两份文件中的相应区域并比较。若预习稿独立分页，[续写检查](../physical-chemistry-lab-report-v8/scripts/check_continuation.py)还会逐页核对文字、页面尺寸和 150 dpi 渲染图。
+
+程序可以查出一版表格少了半行，却发现不了两份表格共用了错误的浓度。最后的[审读](../physical-chemistry-lab-report-v8/references/review.md)要回到仪器记录和配制记录，独立核对代表性计算及其解释。
+
+## 从哪里改起
+
+| 任务 | 入口 |
+|---|---|
+| 更换课程的章节、计算和作图要求 | [物理化学](../physical-chemistry-lab-report-v8/references/course.md) · [大学物理](../physical-chemistry-lab-report-v8/references/physics.md) |
+| 接入新表格或计算方法 | [读数与定量](../physical-chemistry-lab-report-v8/references/quant.md) · [计算接口](../physical-chemistry-lab-report-v8/references/tools.md) |
+| 调整图表与排版 | [绘图](../physical-chemistry-lab-report-v8/references/plots.md) · [排版](../physical-chemistry-lab-report-v8/references/compose.md) |
+| 验证修改是否生效 | [离线示例](../examples/offline/) · [评估方法](evaluation.md) · [回归测试](../tests/) |
+
+正式稿通过 [brief.py](../physical-chemistry-lab-report-v8/scripts/brief.py) 按任务组合规则。下面的命令在仓库根目录运行，输出含绘图和多图引用要求的写作说明。
 
 ```bash
 python -B physical-chemistry-lab-report-v8/scripts/brief.py plots links
 ```
-
-[brief.py](../physical-chemistry-lab-report-v8/scripts/brief.py) 汇集取值、排版、工具和讨论要求，再添上本次需要的绘图与图文衔接规则。它输出给 Agent 阅读的文字。换成大学物理的不确定度计算，可选 `physics`。物理化学的 `course` 保留了原课程的编号和作图约定，使用时以自己的课程要求为准。
-
-## 跟着一条读数走一遍
-
-以[饮料色素实验](../examples/comparison/)为例。表里有四条样品记录，第三条写着“擦干透光面后原皿复读，未换液”。只看吸光度一列，会漏掉决定如何平均的关键信息。
-
-| 环节 | 本例中要作的判断 | 相应的规则或工具 |
-|---|---|---|
-| 取数 | 同一次装样有两条记录。保留原值，计算时采用擦干后的读数 | [取值依据](../physical-chemistry-lab-report-v8/references/quant.md)、[读取表格](../physical-chemistry-lab-report-v8/scripts/lab.py) |
-| 计算 | 标准液用于拟合，样品用于反算。先求稀释液浓度，最后乘稀释倍数 | [fit、inverse 与有效数字](../physical-chemistry-lab-report-v8/scripts/lab.py) |
-| 绘图 | 标出标准点和拟合直线，正文引用这条线解释怎样反算 | [labplot.py](../physical-chemistry-lab-report-v8/scripts/labplot.py)、[图文衔接](../physical-chemistry-lab-report-v8/references/links.md) |
-| 讨论 | 同一皿溶液擦干前后相差 0.041，这个差异会使最终结果偏高多少？ | [讨论写法](../physical-chemistry-lab-report-v8/references/discussion.md) |
-| 复核 | 回看记录中的“未换液”，独立选取三个读数，再核对计算和两份成品 | [审读要求](../physical-chemistry-lab-report-v8/references/review.md)、[本例独立复算](../examples/comparison/recalculate.py) |
-
-如果记录里只有四个数，缺少装样和复读说明，最高的那个数也不能仅凭大小就剔除。此时可以先完成标准曲线，等装样关系明确后再汇报浓度。这类缺项在交付时单列，方便一次补齐。
-
-## 讨论为什么没有固定句式
-
-同一条实验记录可以支持不同的问题。想追查水滴的影响，最有用的对照是同一皿溶液擦干前后的两次读数。想判断偏差大小，就要把读数差沿着平均值、回归方程和稀释倍数算到原液浓度。
-
-[route.py](../physical-chemistry-lab-report-v8/scripts/route.py) 给正常和异常情况各抽取一个写作侧重点。[brief.py](../physical-chemistry-lab-report-v8/scripts/brief.py) 只展示抽中的两项。遇到异常可以追查原因、估计影响，或者判断哪项观察更有说服力。正常结果可以解释测定值、变化规律或验证关系。材料能支持什么结论，仍由实测证据决定。
-
-## 为什么要做两种复核
-
-[compose.py](../physical-chemistry-lab-report-v8/scripts/compose.py) 用同一组图、表和题注排出报告和裁贴版，把各自的位置写入 `layout.json`。两份文件页码可以不同。[proof.py](../physical-chemistry-lab-report-v8/scripts/proof.py) 按位置取出相应区域，渲染后比较。续写独立预习页时，[check_continuation.py](../physical-chemistry-lab-report-v8/scripts/check_continuation.py) 还会比较文字、页面尺寸和 150 dpi 页面图像。
-
-同一组数据用错了，两份图表仍可能完全一致。审读时从原始文件重新找回样品编号、浓度和读数，独立复算，再看讨论有没有解释这次实验。发现问题后只改受影响的部分。例如变更读数要追到表格、算式和结论，修正题注则重点复查图号和分页。
-
-[查看改稿效果怎样评估](evaluation.md) · [运行离线示例](../examples/offline/) · [返回首页](../README.md)

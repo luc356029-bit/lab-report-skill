@@ -1,36 +1,53 @@
-# 安装理化实验报告 Skill
+# 安装与验证
 
-供接到安装请求的 Agent 使用。只需安装 [physical-chemistry-lab-report-v8](https://github.com/luc356029-bit/lab-report-skill/tree/main/physical-chemistry-lab-report-v8) 这一个目录。当前版本为 V8.3。
+理化实验报告 V8.3 需要能读取附件、运行 Python 和访问本地字体的 Agent。以下步骤既可交给 Agent 执行，也可手动完成。
 
-## 1. 安装到当前 Agent
+## 1. 安装 Skill
 
-优先用宿主自带的 Skill 安装器，指定以下来源。
+用当前 Agent 的 Skill 安装器选择以下仓库和子目录。
 
-- 仓库 `https://github.com/luc356029-bit/lab-report-skill.git`
-- 分支 `main`
-- 子目录 `physical-chemistry-lab-report-v8`
+| 项目 | 值 |
+|---|---|
+| 仓库 | `https://github.com/luc356029-bit/lab-report-skill.git` |
+| 分支 | `main` |
+| 安装目录 | [physical-chemistry-lab-report-v8](../physical-chemistry-lab-report-v8/) |
 
-若安装器只能接受本地目录，可在临时目录中浅克隆仓库，将上述子目录完整复制到宿主识别的用户技能目录。保留目录名和内部结构，确认 `SKILL.md` 位于该子目录的第一层。已有同名安装时先比较内容，保留本地修改。宿主不支持持久安装时，说明可用范围。
+手动安装时，先获取项目。
 
-## 2. 检查运行环境
+```bash
+git clone --depth 1 https://github.com/luc356029-bit/lab-report-skill.git
+```
 
-在**安装后的技能目录**运行以下命令。使用 Agent 执行任务时可复用的 Python 环境，已满足依赖时跳过第一条。仓库在 Linux 和 Python 3.12 下验证。
+将仓库中的 `physical-chemistry-lab-report-v8` 整个目录复制到 Agent 识别的技能目录，保持 [SKILL.md](../physical-chemistry-lab-report-v8/SKILL.md)、`references/` 和 `scripts/` 的相对位置。已有安装时先比较内容，保留本地修改。目录名中的 v8 是调用名，具体版本见入口文件。
+
+## 2. 配置 PDF 环境
+
+内置排版工具使用 Linux 字体路径，已在 Python 3.12 下验证。Ubuntu 缺少字体时可运行
+
+```bash
+sudo apt-get update
+sudo apt-get install -y fonts-noto-cjk fonts-dejavu-core fonts-liberation
+```
+
+在**安装后的技能目录**打开 Agent 实际执行任务的 Python 环境，运行
 
 ```bash
 python -m pip install -r requirements.txt
 python -B scripts/check_install.py
 ```
 
-检查程序只用临时模拟数据。它绘制一条曲线，生成一份中文报告和一份裁贴图表，再核对图表和中文题注。临时文件随检查结束清理。
+自检用临时数据绘制曲线，生成中文报告和一份裁贴图表，并回读题注。输出“已生成并核对中文报告和独立图表 PDF”表示这条排版路径可用。使用双通道色谱专用工具还需要 Liberation 字体。
 
-内置排版程序按 Linux 路径查找字体。Ubuntu 可通过 `fonts-noto-cjk` 和 `fonts-dejavu-core` 提供所需字体，双通道液相专用排版还需要 `fonts-liberation`。检查失败时按报错补齐缺项，在同一环境重试。其他系统可使用带这些字体的 Linux 环境。
+## 3. 试用
 
-## 3. 确认能调用
+确认 Agent 能发现 `physical-chemistry-lab-report-v8`。需要重启会话或只能临时调用时，向使用者说明安装位置、生效范围和自检结果。
 
-检查宿主能否发现 `physical-chemistry-lab-report-v8`。向用户说明安装位置和中文 PDF 检查结果。若需开启新会话才能发现技能，说明这一步。若只能读到规则，无法运行 Python，也请说明。
+可以用公开的[模拟讲义](../examples/comparison/handout.md)和[测量记录](../examples/comparison/readings.csv)试写一次。把两个文件放进新会话，输入
 
-可以用一句话试用，随附本次讲义和实验记录即可。
+```text
+使用理化实验报告 Skill，根据附件写一份完整的实验报告，输出 PDF。
+```
 
-> 根据讲义和实验数据，写一份完整的实验报告，输出 PDF。
+打开报告，确认曲线和计算式可读，再核对裁贴版是否包含相同的表格与图。只想测试 Python 程序时可运行[离线示例](../examples/offline/)。
 
-[返回项目首页](../README.md)
+[返回首页](../)
