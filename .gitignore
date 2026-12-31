@@ -10,7 +10,7 @@ work/
 *.xlsx
 *.xls
 *.csv
-!examples/standards.csv
+!examples/offline/standards.csv
 
 # Only these simulated records and published reports belong in the comparison.
 !examples/comparison/readings.csv

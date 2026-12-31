@@ -13,7 +13,7 @@ import fitz
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "physical-chemistry-lab-report-v8"
-sys.path[:0] = [str(SKILL / "scripts"), str(ROOT / "examples")]
+sys.path[:0] = [str(SKILL / "scripts"), str(ROOT / "examples" / "offline")]
 import check_continuation
 import lab
 import proof
