@@ -22,3 +22,9 @@ work/
 !examples/cobalt/direct.pdf
 !examples/cobalt/skill.pdf
 !examples/cobalt/figures.pdf
+
+# Purdue University, Quantitative Titration
+!examples/titration/readings.csv
+!examples/titration/direct.pdf
+!examples/titration/skill.pdf
+!examples/titration/figures.pdf

@@ -2,23 +2,24 @@
 
 从实验讲义和原始记录生成中文实验报告。已有预习稿时保留原文，从数据处理接着写。图表另排一份 PDF，方便打印后贴进实验本。
 
-[安装与使用](#安装与使用)　·　[两份报告对比](examples/cobalt/)　·　[工作原理](docs/design.md)　·　[离线示例](examples/offline/)
+[安装与使用](#安装与使用)　·　[两份报告对比](examples/titration/)　·　[工作原理](docs/design.md)　·　[离线示例](examples/offline/)
 
-## 同一组实验数据，两份报告
+## 两项结果一高一低，原因都在标定吗？
 
-用普渡大学公开的 [Co²⁺ 分光光度测定讲义](https://www.chem.purdue.edu/teacher/table_of_contents/Spectronic%20Educator/VISCO.pdf)及其配套数据，比较 **GPT-6.3 Astra · High** 直接生成和启用 V8.3 的结果。两个子代理各开独立会话，拿到相同的[讲义摘要](examples/cobalt/handout.md)、[数据表](examples/cobalt/records.md)和[提示词](examples/cobalt/prompt.txt)。
+同一瓶 NaOH，先用盐酸标定浓度（A），再测固体酸的摩尔质量（B）和食醋中乙酸的质量分数（C）。两份报告都算出固体酸的摩尔质量偏低 2.68%，乙酸的质量分数偏高 0.84%。**如果只改 NaOH 的标定浓度，两项结果能一起对上参考值吗？**
 
-[直接生成 PDF](examples/cobalt/direct.pdf)　·　[使用 Skill PDF](examples/cobalt/skill.pdf)　·　[裁贴图表 PDF](examples/cobalt/figures.pdf)
+| [直接生成](examples/titration/direct.pdf) | [使用 Skill](examples/titration/skill.pdf) |
+|---|---|
+| ![三条滴定曲线叠在同一坐标系中](examples/titration/direct.png) | ![三组滴定共用横轴，逐组标出等量点](examples/titration/skill.png) |
+| 第五节把三条曲线叠在一起，便于比较同一体积下的 pH。 | 第五节把曲线分开，沿同一体积轴对齐。三条曲线和 98 个读数另排成[一页裁贴稿](examples/titration/figures.pdf)。 |
 
-两份报告都算出原液浓度约为 **0.481 mol/L**。区别出现在一次反常的稀释上。总体积从 5 mL 增至 6 mL，吸光度却只从 1.1340 降到 1.120。哪一次读数更值得复查？
+**直接生成**　把三次滴定的取点误差都考虑进去，算出固体酸的摩尔质量可能在 188.6～209.0 g/mol 之间，乙酸质量分数在 4.82%～5.27% 之间。两个参考值都在各自的范围内。
 
-![两份报告第 3 页的原文，分别用相邻两次和全部五次读数分析稀释异常](examples/cobalt/preview.webp)
+**使用 Skill**　固定两份样品的等量点，反过来算。要使固体酸的摩尔质量与参考值吻合，碱浓度得是 **0.1578 mol/L**。要使乙酸含量与瓶签吻合，碱浓度得是 **0.1608 mol/L**。标定偏高能解释为什么一低一高，但只改这一个浓度，无法让两项结果同时吻合。
 
-**数据处理**　直接生成版在表 3 列出各次稀释倍数。Skill 版多算了吸光度与总体积的乘积 AV，同一份原液逐次加水，在线性范围内这个量应近似不变。
+两名子代理使用 GPT-6.3 Astra · High，在独立会话中收到相同的[讲义摘要](examples/titration/handout.md)、[配套数据](examples/titration/readings.csv)和[六节提示词](examples/titration/prompt.txt)，仅一组启用 V8.3。材料来自普渡大学的 [Quantitative Titration](https://www.chem.purdue.edu/teacher/table_of_contents/pH%20meters/QU_TT.5.29.96.pdf)。
 
-**结果与讨论**　直接生成版算出第二次的预期读数，指出两次测量不一致。Skill 版用后四次测量作参照，发现第一次的 AV 明显偏低。对另一条未标明样品的仪器读数，直接生成版更谨慎，先交代了比较成立的条件。
-
-[第五、六节逐项对比与独立复算 →](examples/cobalt/)
+[第五、六节原文对比与复算过程](examples/titration/) · [另一个案例，Co²⁺ 分光光度测定](examples/cobalt/)
 
 ## 安装与使用
 
