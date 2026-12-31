@@ -28,9 +28,8 @@
 
 [![使用 Skill：结果与讨论](examples/xrd/skill-discussion.png)](https://raw.githubusercontent.com/luc356029-bit/lab-report-skill/main/examples/xrd/skill-discussion.png)
 
-*点击图片可查看原尺寸。*
+*图中仅展示局部差异*
 
-Skill 版更接近学生写给老师的实验报告：结合弱峰强度、峰位和角度残差解释结果；直接生成版的定量误差分析更深入。
 
 ## 实现方法
 
@@ -43,7 +42,7 @@ Skill 版更接近学生写给老师的实验报告：结合弱峰强度、峰�
 
 ### 输出形式
 
-采用适合手抄和打印的实验报告版式。Python 工具处理计算、绘图、排版与文件核验，正式稿另附可裁贴的图表 PDF。图、表、算式使用同一批数据。
+采用适合手抄和打印的实验报告版式。Python 工具处理计算、绘图、排版与文件核验，正式稿另附可裁贴的图表 PDF。
 
 ### 审查与迭代
 
