@@ -17,7 +17,7 @@
 **实验一《晶体结构分析》**（兰州大学，[实验讲义](https://github.com/LZUSHihangZhang/experiment/blob/ab56b1738d0c47f57d4d8ec30f739c82e5d0e7ed/%E8%BF%91%E4%BB%A3%E7%89%A9%E7%90%86%E5%AE%9E%E9%AA%8C/XRD/%E6%8A%A5%E5%91%8A%E6%BA%90%E7%A0%81/%E5%8F%82%E8%80%83%E8%AE%B2%E4%B9%89/X%E5%B0%84%E7%BA%BF%E8%A1%8D%E5%B0%84%E5%AE%9E%E9%AA%8C%E8%AE%B2%E4%B9%89%EF%BC%8817%E5%B9%B48%E6%9C%88%E5%88%9D%E4%BF%AE%E6%94%B9%EF%BC%89%281%29.doc) · [实验数据](https://github.com/LZUSHihangZhang/experiment/blob/ab56b1738d0c47f57d4d8ec30f739c82e5d0e7ed/%E8%BF%91%E4%BB%A3%E7%89%A9%E7%90%86%E5%AE%9E%E9%AA%8C/XRD/%E4%BB%A3%E7%A0%81%E4%B8%8E%E6%95%B0%E6%8D%AE/XRD.xlsx)）
 
 - 模型：两组同为 6.3Astra medium
-- 条件：相同材料、独立上下文，仅一组启用 Skill V8.3。
+- 条件：相同材料、独立上下文，仅一组启用 Skill。
 - 提示词：根据讲义和实验数据，写一份实验一《晶体结构分析》的完整实验报告，输出 PDF。
 
 ### 直接生成（[完整报告 PDF](examples/xrd/direct.pdf)）
@@ -49,7 +49,7 @@ Skill 版更接近学生写给老师的实验报告：结合弱峰强度、峰�
 
 由独立审读者以老师的视角检查语言和实验事实。优化过程中采用匿名对照和独立评审（包括 Gemini）；发现共性问题后修改 Skill，由新的作者使用相同原始材料重新生成，而非仅修改旧报告。
 
-[详细设计](docs/design.md) · [讨论写作规则](physical-chemistry-lab-report-v8/references/discussion.md) · [Skill 源文件](physical-chemistry-lab-report-v8/SKILL.md)
+[详细设计](docs/design.md) · [讨论写作规则](lab-report/references/discussion.md) · [Skill 源文件](lab-report/SKILL.md)
 
 ## 安装与使用
 

@@ -1,4 +1,4 @@
-"""Offline regression checks against the published V8.3 scripts."""
+"""Offline regression checks against the published report scripts."""
 from contextlib import redirect_stdout
 from io import StringIO
 import json
@@ -12,7 +12,7 @@ import unittest
 import fitz
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL = ROOT / "physical-chemistry-lab-report-v8"
+SKILL = ROOT / "lab-report"
 sys.path[:0] = [str(SKILL / "scripts"), str(ROOT / "tests" / "fixtures")]
 import check_continuation
 import lab

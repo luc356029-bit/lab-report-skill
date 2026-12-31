@@ -6,7 +6,7 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
-SKILL = Path(__file__).resolve().parents[1] / "physical-chemistry-lab-report-v8"
+SKILL = Path(__file__).resolve().parents[1] / "lab-report"
 
 
 class StandaloneInstall(unittest.TestCase):

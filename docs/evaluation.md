@@ -32,4 +32,4 @@ python -B -m unittest discover -s tests -v
 
 [安装测试](../tests/test_install.py)验证 Skill 能否单独安装。[排版测试](../tests/test_report.py)使用合成数据核对计算、预习续写和两份 PDF 的图表一致性。[示例完整性检查](../tests/test_xrd_example.py)核对本次报告文件与提示词。
 
-[版本对比的详细步骤](../physical-chemistry-lab-report-v8/references/benchmark.md) · [返回项目首页](../)
+[版本对比的详细步骤](../lab-report/references/benchmark.md) · [返回项目首页](../)

@@ -1,1 +1,1 @@
--r physical-chemistry-lab-report-v8/requirements.txt
+-r lab-report/requirements.txt

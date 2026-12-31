@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[1] / "physical-chemistry-lab-report-v8" / "scripts"))
+sys.path.insert(0, str(HERE.parents[1] / "lab-report" / "scripts"))
 
 from lab import build, fit, interp, num, sig, table
 from labplot import plot

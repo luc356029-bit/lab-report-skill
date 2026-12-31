@@ -1,6 +1,6 @@
 # 安装与验证
 
-实验报告 Skill V8.3 需要能读取附件、运行 Python 和访问本地字体的 Agent。以下步骤既可交给 Agent 执行，也可手动完成。
+实验报告 Skill 需要能读取附件、运行 Python 和访问本地字体的 Agent。以下步骤既可交给 Agent 执行，也可手动完成。
 
 ## 1. 安装 Skill
 
@@ -10,7 +10,7 @@
 |---|---|
 | 仓库 | `https://github.com/luc356029-bit/lab-report-skill.git` |
 | 分支 | `main` |
-| 安装目录 | [physical-chemistry-lab-report-v8](../physical-chemistry-lab-report-v8/) |
+| 安装目录 | [lab-report](../lab-report/) |
 
 手动安装时，先获取项目。
 
@@ -18,7 +18,7 @@
 git clone --depth 1 https://github.com/luc356029-bit/lab-report-skill.git
 ```
 
-将仓库中的 `physical-chemistry-lab-report-v8` 整个目录复制到 Agent 识别的技能目录，保持 [SKILL.md](../physical-chemistry-lab-report-v8/SKILL.md)、`references/` 和 `scripts/` 的相对位置。已有安装时先比较内容，保留本地修改。目录名中的 v8 是调用名，具体版本见入口文件。
+将仓库中的 `lab-report` 整个目录复制到 Agent 识别的技能目录，保持 [SKILL.md](../lab-report/SKILL.md)、`references/` 和 `scripts/` 的相对位置。已有安装时先比较内容、保留本地修改，确认新 Skill 生效后避免重复启用。
 
 ## 2. 配置 PDF 环境
 
@@ -40,7 +40,7 @@ python -B scripts/check_install.py
 
 ## 3. 试用
 
-确认 Agent 能发现 `physical-chemistry-lab-report-v8`。需要重启会话或只能临时调用时，向使用者说明安装位置、生效范围和自检结果。
+确认 Agent 能发现 `lab-report`。需要重启会话或只能临时调用时，向使用者说明安装位置、生效范围和自检结果。
 
 可以使用[晶体结构分析的公开讲义和原始数据](../examples/xrd/)试写一次。将两个文件下载后放进新会话，输入
 
